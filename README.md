@@ -248,9 +248,6 @@ Rehber için ayrı bir deneme durumu oluşturulur. Alıştırmalar gerçek oyunu
 | `tutorial.js` | Rehber sırası, vurgulanan alanlar ve alıştırma geçişleri |
 | `assets/` | Arazi, kart, logo ve menü görselleri |
 
-## Çalıştırma
-
-Oyun tarayıcıda çalışır; derleme veya veritabanı kurulumu gerektirmez. `index.html`, JavaScript dosyaları ve `assets/` klasörü birlikte tutulmalıdır. Yerel denemede bu klasör bir statik sunucuyla açılabilir.
 
 GitHub Pages için `index.html` seçilen yayın dizininin doğrudan içinde olmalıdır. Resimler `assets/` klasöründe kalmalıdır; dosya adları ve büyük/küçük harf kullanımı kodda belirtilen yollarla aynı olmalıdır.
 
