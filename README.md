@@ -1,5 +1,3 @@
-# Townxel
-
 <p align="center">
   <img src="assets/townxel.png" alt="Townxel" width="300">
 </p>
@@ -247,8 +245,3 @@ Rehber için ayrı bir deneme durumu oluşturulur. Alıştırmalar gerçek oyunu
 | `i18n.js` | Türkçe/İngilizce arayüz metinleri ve dil tercihi |
 | `tutorial.js` | Rehber sırası, vurgulanan alanlar ve alıştırma geçişleri |
 | `assets/` | Arazi, kart, logo ve menü görselleri |
-
-
-GitHub Pages için `index.html` seçilen yayın dizininin doğrudan içinde olmalıdır. Resimler `assets/` klasöründe kalmalıdır; dosya adları ve büyük/küçük harf kullanımı kodda belirtilen yollarla aynı olmalıdır.
-
-Onaylanmış oyun durumu ve dil tercihi, tarayıcı izin verdiğinde `localStorage` ile aynı cihaz ve tarayıcıda saklanır. Bu kayıt ortak bir çevrimiçi skor tablosu değildir. Rehberin deneme hamleleri bu kaydı değiştirmez.
