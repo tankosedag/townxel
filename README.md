@@ -245,3 +245,6 @@ Rehber için ayrı bir deneme durumu oluşturulur. Alıştırmalar gerçek oyunu
 | `i18n.js` | Türkçe/İngilizce arayüz metinleri ve dil tercihi |
 | `tutorial.js` | Rehber sırası, vurgulanan alanlar ve alıştırma geçişleri |
 | `assets/` | Arazi, kart, logo ve menü görselleri |
+
+
+[![Oyuna git.](https://img.shields.io/badge/Oyuna%20git.-2E7D32?style=for-the-badge)](https://tankosedag.github.io/townxel/)
