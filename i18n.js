@@ -105,7 +105,7 @@ let language='en';try{language=localStorage.getItem('townxel-language')==='tr'?'
 const originals=new WeakMap(),attributes=new WeakMap();let observer;
 function apply(){observer?.disconnect();document.documentElement.lang=language;
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){
- if(['SCRIPT','STYLE','KBD'].includes(node.parentElement?.tagName))continue;
+ if(['SCRIPT','STYLE','KBD'].includes(node.parentElement?.tagName)||node.parentElement?.closest('[data-no-translate]'))continue;
  let record=originals.get(node);if(!record||node.nodeValue!==record.output)record={source:node.nodeValue};record.output=translate(record.source,language);if(node.nodeValue!==record.output)node.nodeValue=record.output;originals.set(node,record);
  }
  document.querySelectorAll('[aria-label],[alt],[title],[placeholder]').forEach(el=>{let records=attributes.get(el)||{};for(const attr of ['aria-label','alt','title','placeholder']){if(!el.hasAttribute(attr))continue;let value=el.getAttribute(attr),r=records[attr];if(!r||value!==r.output)r={source:value};r.output=translate(r.source,language);if(value!==r.output)el.setAttribute(attr,r.output);records[attr]=r;}attributes.set(el,records);});

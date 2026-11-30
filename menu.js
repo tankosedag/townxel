@@ -3,6 +3,7 @@
 (()=>{
 const $=id=>document.getElementById(id),config=window.TOWNXEL_CONFIG;
 function show(screen){
+ window.TownxelAtlas?.hide();
  if($('dialog').open)$('dialog').close();document.body.classList.remove('giveup-open');
  document.body.dataset.screen=screen;$('gameScreen').hidden=screen!=='game';$('menuScreen').hidden=screen==='game';$('reportBug').hidden=screen==='game';
  // Both screens share the landscape; buttons supply all menu differences.

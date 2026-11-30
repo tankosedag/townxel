@@ -1,5 +1,6 @@
 /* Change filenames here when you add your own images. Paths start at index.html. */
 window.TOWNXEL_CONFIG = {
+  nameTable: 'assets/nametable.png',
   specialCard: 'assets/spacial_mine_card.png',
   mainMenu: 'assets/main_page.png',
   startMenu: 'assets/start_page.png',
