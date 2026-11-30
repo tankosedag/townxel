@@ -302,7 +302,6 @@ OpenLayers, Proj4js and the boundary file are included in the project. Detailed 
 | `assets/scandinavia.geojson` | Regional country polygons used for display and placement validation |
 | `vendor/` | Bundled OpenLayers and Proj4js files, CSS and dependency licenses |
 | `THIRD_PARTY.md` | Map library licenses and geographic data sources |
-| `KURULUM_TR.md` | Turkish setup instructions and an overview of the village placement update |
 
 ## Running the game
 
