@@ -64,7 +64,7 @@
  function validLocation(center){
   const ll=ol.proj.transform(center,projection,'EPSG:4326');if(ll[0]<region[0]||ll[0]>region[2]||ll[1]<region[1]||ll[1]>region[3])return false;
   const extent=footprint(center);if(!rectCorners(extent).every(p=>{const c=ol.proj.transform(p,projection,'EPSG:4326');return c[0]>=region[0]&&c[0]<=region[2]&&c[1]>=region[1]&&c[1]<=region[3];}))return false;
-  return countries.getFeatures().filter(f=>f.get('placeable')).some(f=>{const g=f.getGeometry();return (g.getType()==='MultiPolygon'?g.getPolygons():[g]).some(p=>polygonContainsRect(p,extent));});
+  return countries.getFeatures().some(f=>{const g=f.getGeometry();return (g.getType()==='MultiPolygon'?g.getPolygons():[g]).some(p=>polygonContainsRect(p,extent));});
  }
  function drawFootprint(center,valid){frameSource.clear();if(!center)return;const feature=new ol.Feature(ol.geom.Polygon.fromExtent(footprint(center)));feature.setStyle(new ol.style.Style({stroke:new ol.style.Stroke({color:valid?'#34623c':'#c13b32',width:3}),fill:new ol.style.Fill({color:valid?'#a7d97a44':'#d94d4144'})}));frameSource.addFeature(feature);}
  function overview(){if(map)map.getView().fit(ol.proj.transformExtent([4,54,32,71.5],'EPSG:4326',projection),{padding:[30,30,30,30],duration:250});}
@@ -85,11 +85,11 @@
  async function createMap(token){
   if(!window.ol||!window.proj4)throw new Error('Map library unavailable');
   proj4.defs(projection,'+proj=laea +lat_0=52 +lon_0=10 +x_0=4321000 +y_0=3210000 +ellps=GRS80 +units=m +no_defs');ol.proj.proj4.register(proj4);
-  const response=await fetch('assets/scandinavia.geojson');if(!response.ok)throw new Error('Boundary data unavailable');const json=await response.json();if(token!==generation||root.hidden)return;
+  const response=await fetch('assets/scandinavia.geojson?v=regional-land-3', {cache:'no-store'});if(!response.ok)throw new Error('Boundary data unavailable');const json=await response.json();if(token!==generation||root.hidden)return;
   if(map){map.setTarget(undefined);map.dispose();}imageLayer=null;marker=null;
   countries=new ol.source.Vector({features:new ol.format.GeoJSON().readFeatures(json,{dataProjection:'EPSG:4326',featureProjection:projection}),wrapX:false});
   const osm=new ol.source.OSM({wrapX:false,maxZoom:14});let mapTilesLoaded=false;osm.on('tileloadend',()=>{mapTilesLoaded=true;});osm.on('tileloaderror',()=>{if(!mapTilesLoaded&&statusKey==='choose')setStatus('tiles');});
-  const countryLayer=new ol.layer.Vector({source:countries,style:f=>new ol.style.Style({fill:new ol.style.Fill({color:f.get('placeable')?'rgba(193,197,147,.23)':'rgba(93,101,94,.35)'}),stroke:new ol.style.Stroke({color:'#716242',width:1}),text:new ol.style.Text({text:f.get('name'),font:'15px Georgia',fill:new ol.style.Fill({color:'#352b1c'}),stroke:new ol.style.Stroke({color:'#f6ebcd',width:3}),overflow:false})})});
+  const countryLayer=new ol.layer.Vector({source:countries,style:f=>new ol.style.Style({fill:new ol.style.Fill({color:'rgba(193,197,147,.23)'}),stroke:new ol.style.Stroke({color:'#716242',width:1}),text:new ol.style.Text({text:f.get('name'),font:'15px Georgia',fill:new ol.style.Fill({color:'#352b1c'}),stroke:new ol.style.Stroke({color:'#f6ebcd',width:3}),overflow:false})})});
   frameSource=new ol.source.Vector({wrapX:false});
   map=new ol.Map({target:'villageMap',interactions:ol.interaction.defaults.defaults({onFocusOnly:false,mouseWheelZoom:true,pinchZoom:true,pinchRotate:false,altShiftDragRotate:false}),layers:[new ol.layer.Tile({source:osm}),countryLayer,new ol.layer.Vector({source:frameSource,zIndex:6})],view:new ol.View({projection,center:ol.proj.transform([17,63],'EPSG:4326',projection),zoom:4,minZoom:3,maxZoom:13,extent:ol.proj.transformExtent(region,'EPSG:4326',projection),multiWorld:false,enableRotation:false,smoothExtentConstraint:false,smoothResolutionConstraint:false,showFullExtent:false}),controls:ol.control.defaults.defaults({attributionOptions:{collapsible:false}}).extend([new ol.control.ScaleLine()])});
   map.on('pointermove',e=>{if(!e.dragging&&!candidate&&byId('villageNaming').hidden)drawFootprint(e.coordinate,validLocation(e.coordinate));});
